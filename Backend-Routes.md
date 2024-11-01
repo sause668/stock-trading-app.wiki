@@ -553,11 +553,10 @@ Description.
                 "id": 1,
                 "stock": "GME",
                 "action": "buy",
-                "amount": 0,
+                "amount": 1,
                 "time": "2024-10-30T15:30:00.000Z",
                 "repeat": 6.048e+8 //week in milliseconds
             },
-
         ]
     }
     ```
@@ -589,7 +588,14 @@ Description.
   * Body:
 
     ```json
-    
+    {
+        "id": 1,
+        "stock": "GME",
+        "action": "buy",
+        "amount": 2.5,
+        "time": "2024-11-02T19:48:00.000Z",
+        "repeat": "Null"
+    },
     ```
 
 * Error Response: Body validation errors
@@ -599,7 +605,16 @@ Description.
   * Body:
 
     ```json
-    
+    {
+        "message": "Bad Request", 
+        "errors": {
+            "stock": "GME",
+            "action": "Value needs to be buy or sell",
+            "amount": "Amount cannot be negative",
+            "time": "Time must include year, month, day, hour and minutes",
+            "repeat": "Value cannot be negative"
+        }
+    }
     ```
 
 ### Edit Stock Order
@@ -630,7 +645,14 @@ Description.
   * Body:
 
     ```json
-    
+    {
+        "id": 2,
+        "orderId": 4,
+        "stock": "GME",
+        "amount": 2.5,
+        "dateTime": "2024-11-05T17:30:00.000Z",
+        "repeat": "Null"
+    }
     ```
 
 * Error Response: Body validation errors
@@ -640,10 +662,19 @@ Description.
   * Body:
 
     ```json
-    
+    {
+        "message": "Bad Request", 
+        "errors": {
+            "stock": "GME",
+            "action": "Value needs to be buy or sell",
+            "amount": "Amount cannot be negative",
+            "time": "Time must include year, month, day, hour and minutes",
+            "repeat": "Value cannot be negative"
+        }
+    }
     ```
 
-* Error Response: Body validation errors
+* Error Response: Order cannot be found
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -696,4 +727,3 @@ Description.
         "message": "Order not found"
     }
     ```
-
