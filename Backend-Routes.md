@@ -181,3 +181,150 @@ Deletes a stock from your portfolio
         "message": "Data not found."
     }
     ```
+# Portfolio Feature API Endpoints
+
+## Authentication/Authorization Requirements
+
+### Endpoints Requiring Authentication
+All endpoints involving viewing, creating, updating, or deleting a portfolio require authentication.
+
+**Error Response:**
+- **Status Code:** 401
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  { "message": "Authentication required" }
+
+
+### Endpoints Requiring Proper Authorization
+Endpoints where a logged-in user does not have permission to modify or view another user’s portfolio.
+
+**Error Response:**
+- **Status Code:** 403
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  { "message": "Forbidden" }
+
+
+## Endpoints
+
+### Get the Current Portfolio
+Returns the information about the current user's portfolio.
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `GET`
+- **URL:** `/api/portfolio`
+- **Body:** none
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "portfolio": {
+      "id": 1,
+      "userId": 1,
+      "balance": 10000.00,
+      "assets": [
+        {
+          "symbol": "AAPL",
+          "shares": 10,
+          "currentValue": 1500.00
+        },
+        {
+          "symbol": "GOOGL",
+          "shares": 5,
+          "currentValue": 2500.00
+        }
+      ]
+    }
+  }
+
+
+### Create a Portfolio
+Allows a user to create a new portfolio.
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `POST`
+- **URL:** `/api/portfolio`
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "initialBalance": 10000.00
+  }
+
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "portfolio": {
+      "id": 1,
+      "userId": 1,
+      "balance": 10000.00,
+      "assets": []
+    }
+  }
+
+
+### Update Portfolio (Add Money)
+Allows a user to add fake money to their portfolio.
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `PUT`
+- **URL:** `/api/portfolio`
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "addAmount": 500.00
+  }
+
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "portfolio": {
+      "id": 1,
+      "userId": 1,
+      "balance": 10500.00
+    }
+  }
+
+### Delete Portfolio (Sell All Stocks)
+Allows a user to delete their portfolio (selling all stocks).
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `DELETE`
+- **URL:** `/api/portfolio`
+- **Headers:** `Content-Type: application/json`
+- **Body:** none
+
+
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "message": "Portfolio deleted successfully"
+  }
+
+
