@@ -4,6 +4,7 @@
     * When on the `/` page:
         * I can create a new profile.
         * I can log into an existing profile.
+        * I can can search and view stocks.
 ## Viewing Profile
 * As a logged in user, I should be able to view my profile page.
     * When on the `/` page:
