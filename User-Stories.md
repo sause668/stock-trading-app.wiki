@@ -22,7 +22,7 @@
             * If I already own the stock I should be able to sell (delete) an amount. 
 ## Viewing Portfolio
 * As a logged in user, I should be able to view my portfolio.
-    * When on the `/portfolios` page:
+    * When on the `/portfolio` page:
         * I should be able to create a new portfolio.
         * I should be able to update my portfolio (add money).
         * I should be able to delete my portfolio (sell all stocks)
