@@ -26,3 +26,24 @@
         * I should be able to create a new portfolio.
         * I should be able to update my portfolio (add money).
         * I should be able to delete my portfolio (sell all stocks)
+
+## Creating a Portfolio
+* As a logged-in user, I should be able to create a new portfolio.
+    * When on the `/portfolio` page:
+       * I should see a response with the details of my newly created portfolio, including the balance and an empty assets array.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Updating Portfolio (Add Money)
+* As a logged-in user, I should be able to add money to my portfolio.
+    * When on the `/portfolio` page:
+       * I can send a request with an amount to add to my portfolio balance.
+       * I should receive a response with the updated balance of my portfolio.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Deleting Portfolio (Sell all Stocks)
+* As a logged-in user, I should be able to delete my portfolio, selling all stocks.
+    * When on the `/portfolio` page:
+       * I can send a delete request to remove my portfolio and sell all assets.
+       * I should receive a message confirming the portfolio was deleted successfully.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
