@@ -47,3 +47,60 @@
        * I should receive a message confirming the portfolio was deleted successfully.
        * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
 
+## Viewing Watchlist 
+* As a logged-in user, I should be able to view my selected watchlist of stocks.
+    * When on the `/profile` page:
+       * I can view my watchlist.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Adding to Watchlist 
+* As a logged-in user, I should be able to add stocks to my watchlist.
+    * When on the `/profile` page:
+       * I can add stocks to my watchlist.
+       * The added stock should show up on my watchlist after submission.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Removing from Watchlist 
+* As a logged-in user, I should be able to remove stocks from my watchlist.
+    * When on the `/profile` page:
+       * I can delete stocks from my watchlist.
+       * I should receive a message confirming the stock has been removed successfully.
+       * The added stock should show up on my watchlist after submission.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Viewing Transaction History 
+* As a logged-in user, I should be able to view the history of all transaction made in my portfolios.
+    * When on the `/profile` page:
+       * I can view a list of my recent transactions.
+       * I should be able to open a window to view the full list of my transactions.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Viewing Orders 
+* As a logged-in user, I should be able to view the orders.
+    * When on the `/portfolios/:portfolioId` page:
+       * I can view a list of my active orders.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Adding an Order 
+* As a logged-in user, I should be able to view the orders.
+    * When on the `/portfolios/:portfolioId` page:
+       * I can create a new order orders.
+        * I should receive a message confirming the new order was created successfully.
+       * I should be able to view the new order in my order list after creation
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Editing an Order 
+* As a logged-in user, I should be able to edit my orders.
+    * When on the `/portfolios/:portfolioId` page:
+       * I can edit an order from my order list.
+        * I should receive a message confirming the new order was edited successfully.
+       * I should be able to view the changes to my order in my order list after confirmation.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
+
+## Deleting an Order 
+* As a logged-in user, I should be able to delete my orders.
+    * When on the `/portfolios/:portfolioId` page:
+       * I can delete an order from my order list.
+        * I should receive a message confirming the new order was deleted successfully.
+       * I should not be able to see the deleted order in my order list after confirmation.
+       * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
