@@ -1,3 +1,150 @@
+# Portfolio Feature API Endpoints
+
+## Authentication/Authorization Requirements
+
+### Endpoints Requiring Authentication
+All endpoints involving viewing, creating, updating, or deleting a portfolio require authentication.
+
+**Error Response:**
+- **Status Code:** 401
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  { "message": "Authentication required" }
+
+
+### Endpoints Requiring Proper Authorization
+Endpoints where a logged-in user does not have permission to modify or view another user’s portfolio.
+
+**Error Response:**
+- **Status Code:** 403
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  { "message": "Forbidden" }
+
+
+## Endpoints
+
+### Get the Current Portfolio
+Returns the information about the current user's portfolio.
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `GET`
+- **URL:** `/api/portfolio`
+- **Body:** none
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "portfolio": {
+      "id": 1,
+      "userId": 1,
+      "balance": 10000.00,
+      "assets": [
+        {
+          "symbol": "AAPL",
+          "shares": 10,
+          "currentValue": 1500.00
+        },
+        {
+          "symbol": "GOOGL",
+          "shares": 5,
+          "currentValue": 2500.00
+        }
+      ]
+    }
+  }
+
+
+### Create a Portfolio
+Allows a user to create a new portfolio.
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `POST`
+- **URL:** `/api/portfolio`
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "initialBalance": 10000.00
+  }
+
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "portfolio": {
+      "id": 1,
+      "userId": 1,
+      "balance": 10000.00,
+      "assets": []
+    }
+  }
+
+
+### Update Portfolio (Add Money)
+Allows a user to add fake money to their portfolio.
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `PUT`
+- **URL:** `/api/portfolio`
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "addAmount": 500.00
+  }
+
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "portfolio": {
+      "id": 1,
+      "userId": 1,
+      "balance": 10500.00
+    }
+  }
+
+### Delete Portfolio (Sell All Stocks)
+Allows a user to delete their portfolio (selling all stocks).
+
+- **Require Authentication:** true
+
+#### Request
+- **Method:** `DELETE`
+- **URL:** `/api/portfolio`
+- **Headers:** `Content-Type: application/json`
+- **Body:** none
+
+
+
+#### Successful Response
+- **Status Code:** 200
+- **Headers:** `Content-Type: application/json`
+- **Body:**
+  ```json
+  {
+    "message": "Portfolio deleted successfully"
+  }
+
+
 ## Stock Details
 
 ### Get Stock Details
@@ -181,150 +328,372 @@ Deletes a stock from your portfolio
         "message": "Data not found."
     }
     ```
-# Portfolio Feature API Endpoints
+# Watchlist API Endpoints
 
-## Authentication/Authorization Requirements
+### View Watchlist Stocks
 
-### Endpoints Requiring Authentication
-All endpoints involving viewing, creating, updating, or deleting a portfolio require authentication.
+Description.
 
-**Error Response:**
-- **Status Code:** 401
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  { "message": "Authentication required" }
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/watchlist
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
 
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-### Endpoints Requiring Proper Authorization
-Endpoints where a logged-in user does not have permission to modify or view another user’s portfolio.
-
-**Error Response:**
-- **Status Code:** 403
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  { "message": "Forbidden" }
-
-
-## Endpoints
-
-### Get the Current Portfolio
-Returns the information about the current user's portfolio.
-
-- **Require Authentication:** true
-
-#### Request
-- **Method:** `GET`
-- **URL:** `/api/portfolio`
-- **Body:** none
-
-#### Successful Response
-- **Status Code:** 200
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  {
-    "portfolio": {
-      "id": 1,
-      "userId": 1,
-      "balance": 10000.00,
-      "assets": [
-        {
-          "symbol": "AAPL",
-          "shares": 10,
-          "currentValue": 1500.00
-        },
-        {
-          "symbol": "GOOGL",
-          "shares": 5,
-          "currentValue": 2500.00
-        }
-      ]
+    ```json
+    {
+        "Watchlist": [
+            {
+                "id": 1,
+                "stock": "AAPL"
+            },
+            {
+                "id": 2,
+                "stock": "GOOG"
+            },
+            {
+                "id": 3,
+                "stock": "TESLA"
+            },
+        ]
     }
-  }
+    ```
 
+### Add Stock to Watchlist
 
-### Create a Portfolio
-Allows a user to create a new portfolio.
+Description.
 
-- **Require Authentication:** true
+* Require Authentication: true
+* Request
+  * Method: POST
+  * Route path: /api/watchlist
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-#### Request
-- **Method:** `POST`
-- **URL:** `/api/portfolio`
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  {
-    "initialBalance": 10000.00
-  }
-
-
-#### Successful Response
-- **Status Code:** 200
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  {
-    "portfolio": {
-      "id": 1,
-      "userId": 1,
-      "balance": 10000.00,
-      "assets": []
+    ```json
+    {
+        "stock": "GME",
     }
-  }
+    ```
 
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-### Update Portfolio (Add Money)
-Allows a user to add fake money to their portfolio.
-
-- **Require Authentication:** true
-
-#### Request
-- **Method:** `PUT`
-- **URL:** `/api/portfolio`
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  {
-    "addAmount": 500.00
-  }
-
-
-#### Successful Response
-- **Status Code:** 200
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  {
-    "portfolio": {
-      "id": 1,
-      "userId": 1,
-      "balance": 10500.00
+    ```json
+    {
+        "Watchlist": [
+            {
+                "id": 1,
+                "stock": "AAPL"
+            },
+            {
+                "id": 2,
+                "stock": "GOOG"
+            },
+            {
+                "id": 3,
+                "stock": "TESLA"
+            },
+            {
+                "id": 4,
+                "stock": "GME"
+            },
+        ]
     }
-  }
+    ```
 
-### Delete Portfolio (Sell All Stocks)
-Allows a user to delete their portfolio (selling all stocks).
+* Error Response: Stock already exists on watchlist
+  * Status Code: 500
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-- **Require Authentication:** true
+    ```json
+    {
+      "message": "Stock already on watchlist"
+    }
+    ```
 
-#### Request
-- **Method:** `DELETE`
-- **URL:** `/api/portfolio`
-- **Headers:** `Content-Type: application/json`
-- **Body:** none
+### Remove Stock From Watchlist
 
+Description.
 
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * Route path: /api/watchlist
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-#### Successful Response
-- **Status Code:** 200
-- **Headers:** `Content-Type: application/json`
-- **Body:**
-  ```json
-  {
-    "message": "Portfolio deleted successfully"
-  }
+    ```json
+    {
+        "stock": "GME",
+    }
+    ```
 
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Watchlist": [
+            {
+                "id": 1,
+                "stock": "AAPL"
+            },
+            {
+                "id": 2,
+                "stock": "GOOG"
+            },
+            {
+                "id": 3,
+                "stock": "TESLA"
+            }
+        ]
+    }
+    ```
+
+* Error Response: Can't find stock on watchlist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Watchlist stock couldn't be found"
+    }
+    ```
+
+# Transaction API Endpoints
+
+### View Transaction History
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/transactions
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Transactions": [
+            {
+                "id": 1,
+                "portfolioID": 1,
+                "stock": "GME",
+                "action": "buy",
+                "amount": 12,
+                "price": 7.51,
+                "DateCreated": "2024-10-30T11:15:00.000Z"
+            },
+            {
+                "id": 2,
+                "portfolioID": 1,
+                "stock": "GME",
+                "action": "sell",
+                "amount": 6,
+                "price": 9.26,
+                "DateCreated": "2024-10-30T15:30:00.000Z"
+            },
+        ]
+    }
+    ```
+
+# Orders API Endpoints
+
+### View Stock Orders
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/orders
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Orders": [
+            {
+                "id": 1,
+                "stock": "GME",
+                "action": "buy",
+                "amount": 0,
+                "time": "2024-10-30T15:30:00.000Z",
+                "repeat": 6.048e+8 //week in milliseconds
+            },
+
+        ]
+    }
+    ```
+
+### Create Stock Order
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * Route path: /api/transactions
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "stock": "GME",
+        "amount": 2.5,
+        "dateTime": "2024-11-02T19:48:00.000Z"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    
+    ```
+
+### Edit Stock Order
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * Route path: /api/orders
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "orderId": 4,
+        "stock": "GME",
+        "amount": 2.5,
+        "dateTime": "2024-11-05T17:30:00.000Z"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "message": "Order not found"
+    }
+    ```
+
+### Delete Stock Order
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * Route path: /api/transactions
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "orderId": 4
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "message": "Delete Successful"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "message": "Order not found"
+    }
+    ```
 
