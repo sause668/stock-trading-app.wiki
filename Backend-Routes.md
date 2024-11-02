@@ -154,7 +154,7 @@ Returns stock details.
 * Require Authentication: false
 * Request
   * Method: GET
-  * Route path: /stocks/:symb
+  * Route path: /api/stocks/:symb
   * Body: none
 
 * Successful Response
@@ -198,7 +198,7 @@ Add stock to the user's portfolio
 * Require Authentication: true
 * Request
   * Method: POST
-  * Route path: /stocks/:symb
+  * Route path: /api/stocks/:symb
   * Body: 
    
    ```json
@@ -208,7 +208,7 @@ Add stock to the user's portfolio
       "action": "buy",
       "amount": 0.0005,
       "price": 231.41,
-      "date_created": "2024-10-25"
+      "date_purchased": "2024-10-25"
     }
     ```
 
@@ -248,7 +248,7 @@ Add stock to the user's portfolio
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: PUT
-  * Route path: /stocks/:symb
+  * Route path: api/stocks/:symb
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -300,7 +300,7 @@ Deletes a stock from your portfolio
 * Require proper authorization: user must own current stock
 * Request
   * Method: DELETE
-  * Route path: /stocks/:symb
+  * Route path: api/stocks/:symb
   * Body: none
 
 * Successful Response
