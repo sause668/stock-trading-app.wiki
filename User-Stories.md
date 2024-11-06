@@ -49,20 +49,20 @@
 
 ## Viewing Watchlist 
 * As a logged-in user, I should be able to view my selected watchlist of stocks.
-    * When on the `/profile` page:
+    * When on the `/watchlist` page:
        * I can view my watchlist.
        * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
 
 ## Adding to Watchlist 
 * As a logged-in user, I should be able to add stocks to my watchlist.
-    * When on the `/profile` page:
+    * When on the `/watchlist` page:
        * I can add stocks to my watchlist.
        * The added stock should show up on my watchlist after submission.
        * If I am not authenticated, I should receive a 401 error with the message "Authentication required."
 
 ## Removing from Watchlist 
 * As a logged-in user, I should be able to remove stocks from my watchlist.
-    * When on the `/profile` page:
+    * When on the `/watchlist` page:
        * I can delete stocks from my watchlist.
        * I should receive a message confirming the stock has been removed successfully.
        * The added stock should show up on my watchlist after submission.
