@@ -245,7 +245,7 @@ Add stock to the user's portfolio
 Add stock to the user's portfolio
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Stock must belong to the current user
 * Request
   * Method: PUT
   * Route path: api/stocks/:symb
@@ -311,7 +311,7 @@ Deletes a stock from your portfolio
 
     ```json
     {
-      "message": "Stock deleted"
+      "message": "Stock sold"
     }
     ```
 
