@@ -12,7 +12,7 @@
 - Clicking on Transactions will take you to Transactions Page
 - Clicking an Individual Stock on your Watchlist takes you to that Stock's Page
 
-## Portfolio Page '/current/portfolios/:portfolio_id'
+## Portfolio Page '/portfolios/:portfolio_id'
 - Displays individual Portfolio information
 - Displays Stocks owned along with shares (dollar value)
 - Displays amount of cash on hand
