@@ -5,7 +5,7 @@
 - Welcome message
 - Large Image
 
-## Profile Page '/current/'
+## Profile Page '/profile/'
 - Nav Bar w/ Logout, and Stock Search Bar
 - Displays Portfolios, Transactions, and Watchlist
 - Clicking on Portfolio will take you to Portfolio Page
