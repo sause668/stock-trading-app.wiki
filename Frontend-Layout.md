@@ -5,9 +5,9 @@
 - Welcome message
 - Large Image
 
-## Profile Page '/profile/'
+## Profile Page '/'
 - Nav Bar w/ Logout, and Stock Search Bar
-- Displays Portfolios, Transactions, and Watchlist
+- Displays Portfolio, Transactions, and Watchlists
 - Clicking on Portfolio will take you to Portfolio Page
 - Clicking on Transactions will take you to Transactions Page
 - Clicking an Individual Stock on your Watchlist takes you to that Stock's Page
