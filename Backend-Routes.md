@@ -328,44 +328,6 @@ Deletes a stock from your portfolio
         "message": "Data not found."
     }
     ```
-# Watchlist API Endpoints
-
-### View Watchlist Stocks
-
-Description.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * Route path: /api/watchlist
-  * Headers:
-    * Content-Type: application/json
-  * Body: None
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-        "Watchlist": [
-            {
-                "id": 1,
-                "stock": "AAPL"
-            },
-            {
-                "id": 2,
-                "stock": "GOOG"
-            },
-            {
-                "id": 3,
-                "stock": "TESLA"
-            },
-        ]
-    }
-    ```
 
 # Watchlist API Endpoints
 
@@ -394,7 +356,7 @@ Description.
           "id": 1,
           "user_id": 1,
           "name": "Hot Stocks",
-          "WatchlistStocks": [
+          "watchlist_stocks": [
             {
               "id": 1,
               "stock": "TSLA",
@@ -416,7 +378,7 @@ Description.
           "id": 2,
           "user_id": 1,
           "name": "Maybe Stocks",
-          "WatchlistStocks": [
+          "watchlist_stocks": [
             {
               "id": 4,
               "stock": "LCID",
@@ -461,7 +423,7 @@ Description.
       "id": 1,
       "user_id": 1,
       "name": "Hot Stocks",
-      "WatchlistStocks": [
+      "watchlist_stocks": [
         {
           "id": 1,
           "stock": "TSLA",
@@ -521,7 +483,7 @@ Description.
       "id": 3,
       "user_id": 1,
       "name": "New Stocks",
-      "WatchlistStocks": []
+      "watchlist_stocks": []
     }
     ```
 
@@ -567,7 +529,7 @@ Description.
       "id": 3,
       "user_id": 1,
       "name": "Old Stocks",
-      "WatchlistStocks": []
+      "watchlist_stocks": []
     }
     ```
 
@@ -584,7 +546,7 @@ Description.
     ```
     
 
-### Remove Stock From Watchlist
+### Delete Watchlist
 
 Description.
 
@@ -647,7 +609,9 @@ Description.
 
     ```json
     {
-        "Watchlist": [
+        "id": 1,
+        "name", "Hot Stocks"
+        "watchlist_stocks": [
             {
                 "id": 1,
                 "stock": "AAPL"
@@ -711,7 +675,9 @@ Description.
 
     ```json
     {
-        "Watchlist": [
+        "id": 1,
+        "name", "Hot Stocks"
+        "watchlist_stocks": [
             {
                 "id": 1,
                 "stock": "AAPL"
