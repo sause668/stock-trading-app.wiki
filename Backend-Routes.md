@@ -596,7 +596,7 @@ Description.
 
     ```json
     {
-      "stock": "INTC",
+      "name": "INTC",
       "value": -0.03
     }
     ```
@@ -663,7 +663,7 @@ Description.
 
     ```json
     {
-        "stock": "TSLA",
+        "name": "TSLA",
     }
     ```
 
