@@ -367,6 +367,259 @@ Description.
     }
     ```
 
+# Watchlist API Endpoints
+
+### View Watchlists
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/watchlists
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Watchlists": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Hot Stocks",
+          "WatchlistStocks": [
+            {
+              "id": 1,
+              "stock": "TSLA",
+              "value": 24.31
+            },
+            {
+              "id": 2,
+              "stock": "NVDA",
+              "value": -1.25
+            },
+            {
+              "id": 3,
+              "stock": "DJT",
+              "value": 4.21
+            },
+          ]
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "name": "Maybe Stocks",
+          "WatchlistStocks": [
+            {
+              "id": 4,
+              "stock": "LCID",
+              "value": -0.01
+            },
+            {
+              "id": 5,
+              "stock": "PLTR",
+              "value": 2.51
+            },
+            {
+              "id": 6,
+              "stock": "SOFI",
+              "value": 1.11
+            },
+          ]
+        },
+      ]
+    }
+    ```
+
+### View Watchlist by ID
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/watchlists/:watchlist_id
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "user_id": 1,
+      "name": "Hot Stocks",
+      "WatchlistStocks": [
+        {
+          "id": 1,
+          "stock": "TSLA",
+          "value": 24.31
+        },
+        {
+          "id": 2,
+          "stock": "NVDA",
+          "value": -1.25
+        },
+        {
+          "id": 3,
+          "stock": "DJT",
+          "value": 4.21
+        },
+      ]
+    }
+    ```
+
+  * Error Response: Can't find watchlist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Watchlist couldn't be found"
+    }
+    ```
+### Create Watchlist
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * Route path: /api/watchlists
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+  
+    ```json
+    {
+      "name": "New Stocks"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3,
+      "user_id": 1,
+      "name": "New Stocks",
+      "WatchlistStocks": []
+    }
+    ```
+
+* Error Response: watchlist already exists
+  * Status Code: 500
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Watchlist already exists"
+    }
+    ```
+
+
+### Edit Watchlist
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * Route path: /api/watchlists/:watchlist_id
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+  
+    ```json
+    {
+      "name": "Old Stocks"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3,
+      "user_id": 1,
+      "name": "Old Stocks",
+      "WatchlistStocks": []
+    }
+    ```
+
+* Error Response: Can't find watchlist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Watchlist couldn't be found"
+    }
+    ```
+    
+
+### Remove Stock From Watchlist
+
+Description.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * Route path: /api/watchlists/:watchlist_id
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Delete successful"
+    }
+    ```
+
+* Error Response: Can't find stock on watchlist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Watchlist stock couldn't be found"
+    }
+    ```
+
 ### Add Stock to Watchlist
 
 Description.
@@ -374,14 +627,15 @@ Description.
 * Require Authentication: true
 * Request
   * Method: POST
-  * Route path: /api/watchlist
+  * Route path: /api/watchlists/:watchlist_id/stocks
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-        "stock": "GME",
+      "stock": "INTC",
+      "value": -0.03
     }
     ```
 
@@ -410,6 +664,11 @@ Description.
                 "id": 4,
                 "stock": "GME"
             },
+            {
+                "id": 7,
+                "stock": "INTC",
+                "value": -0.03
+            },
         ]
     }
     ```
@@ -433,14 +692,14 @@ Description.
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * Route path: /api/watchlist
+  * Route path: /api/watchlist/:watchlist_id/stocks
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-        "stock": "GME",
+        "stock": "TESLA",
     }
     ```
 
@@ -462,9 +721,14 @@ Description.
                 "stock": "GOOG"
             },
             {
-                "id": 3,
-                "stock": "TESLA"
-            }
+                "id": 4,
+                "stock": "GME"
+            },
+            {
+                "id": 7,
+                "stock": "INTC",
+                "value": -0.03
+            },
         ]
     }
     ```
@@ -548,16 +812,16 @@ Description.
 
     ```json
     {
-        "Orders": [
-            {
-                "id": 1,
-                "stock": "GME",
-                "action": "buy",
-                "amount": 1,
-                "time": "2024-10-30T15:30:00.000Z",
-                "repeat": 6.048e+8 //week in milliseconds
-            },
-        ]
+      "Orders": [
+        {
+          "id": 1,
+          "stock": "TESLA",
+          "action": "buy",
+          "amount": 1,
+          "datetime": "2024-10-30T15:30:00.000Z",
+          "repeat": 6.048e+8 //week in milliseconds
+        },
+      ]
     }
     ```
 
@@ -568,7 +832,7 @@ Description.
 * Require Authentication: true
 * Request
   * Method: POST
-  * Route path: /api/transactions
+  * Route path: /api/orders
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -577,7 +841,8 @@ Description.
     {
         "stock": "GME",
         "amount": 2.5,
-        "dateTime": "2024-11-02T19:48:00.000Z"
+        "dateTime": "2024-11-02T19:48:00.000Z",
+        "repeat": null
     }
     ```
 
@@ -589,13 +854,13 @@ Description.
 
     ```json
     {
-        "id": 1,
-        "stock": "GME",
-        "action": "buy",
-        "amount": 2.5,
-        "time": "2024-11-02T19:48:00.000Z",
-        "repeat": "Null"
-    },
+      "id": 2,
+      "stock": "GME",
+      "action": "buy",
+      "amount": 2.5,
+      "time": "2024-11-02T19:48:00.000Z",
+      "repeat": null
+    }
     ```
 
 * Error Response: Body validation errors
@@ -634,7 +899,8 @@ Description.
         "orderId": 4,
         "stock": "GME",
         "amount": 2.5,
-        "dateTime": "2024-11-05T17:30:00.000Z"
+        "dateTime": "2024-11-05T17:30:00.000Z",
+        "repeat": null
     }
     ```
 
@@ -646,12 +912,12 @@ Description.
 
     ```json
     {
-        "id": 2,
-        "orderId": 4,
-        "stock": "GME",
-        "amount": 2.5,
-        "dateTime": "2024-11-05T17:30:00.000Z",
-        "repeat": "Null"
+      "id": 2,
+      "stock": "GME",
+      "action": "buy",
+      "amount": 2.5,
+      "time": "2024-11-05T17:30:00.000Z",
+      "repeat": "Null"
     }
     ```
 
@@ -693,7 +959,7 @@ Description.
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * Route path: /api/transactions
+  * Route path: /api/orders
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -705,14 +971,14 @@ Description.
     ```
 
 * Successful Response
-  * Status Code: 201
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-        "message": "Delete Successful"
+      "message": "Delete Successful"
     }
     ```
 
