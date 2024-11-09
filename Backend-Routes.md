@@ -596,8 +596,7 @@ Description.
 
     ```json
     {
-      "name": "INTC",
-      "value": -0.03
+      "name": "INTC"
     }
     ```
 
