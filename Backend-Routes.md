@@ -359,17 +359,17 @@ Description.
           "watchlist_stocks": [
             {
               "id": 1,
-              "stock": "TSLA",
+              "name": "TSLA",
               "value": 24.31
             },
             {
               "id": 2,
-              "stock": "NVDA",
+              "name": "NVDA",
               "value": -1.25
             },
             {
               "id": 3,
-              "stock": "DJT",
+              "name": "DJT",
               "value": 4.21
             },
           ]
@@ -381,17 +381,17 @@ Description.
           "watchlist_stocks": [
             {
               "id": 4,
-              "stock": "LCID",
+              "name": "LCID",
               "value": -0.01
             },
             {
               "id": 5,
-              "stock": "PLTR",
+              "name": "PLTR",
               "value": 2.51
             },
             {
               "id": 6,
-              "stock": "SOFI",
+              "name": "SOFI",
               "value": 1.11
             },
           ]
@@ -426,17 +426,17 @@ Description.
       "watchlist_stocks": [
         {
           "id": 1,
-          "stock": "TSLA",
+          "name": "TSLA",
           "value": 24.31
         },
         {
           "id": 2,
-          "stock": "NVDA",
+          "name": "NVDA",
           "value": -1.25
         },
         {
           "id": 3,
-          "stock": "DJT",
+          "name": "DJT",
           "value": 4.21
         },
       ]
@@ -609,31 +609,31 @@ Description.
 
     ```json
     {
-        "id": 1,
-        "name", "Hot Stocks"
-        "watchlist_stocks": [
-            {
-                "id": 1,
-                "stock": "AAPL"
-            },
-            {
-                "id": 2,
-                "stock": "GOOG"
-            },
-            {
-                "id": 3,
-                "stock": "TESLA"
-            },
-            {
-                "id": 4,
-                "stock": "GME"
-            },
-            {
-                "id": 7,
-                "stock": "INTC",
-                "value": -0.03
-            },
-        ]
+      "id": 1,
+      "user_id": 1,
+      "name": "Hot Stocks",
+      "watchlist_stocks": [
+        {
+          "id": 1,
+          "name": "TSLA",
+          "value": 24.31
+        },
+        {
+          "id": 2,
+          "name": "NVDA",
+          "value": -1.25
+        },
+        {
+          "id": 3,
+          "name": "DJT",
+          "value": 4.21
+        },
+        {
+           "id": 7,
+           "name": "INTC",
+           "value": -0.03
+        }
+      ]
     }
     ```
 
@@ -663,7 +663,7 @@ Description.
 
     ```json
     {
-        "stock": "TESLA",
+        "stock": "TSLA",
     }
     ```
 
@@ -675,27 +675,26 @@ Description.
 
     ```json
     {
-        "id": 1,
-        "name", "Hot Stocks"
-        "watchlist_stocks": [
-            {
-                "id": 1,
-                "stock": "AAPL"
-            },
-            {
-                "id": 2,
-                "stock": "GOOG"
-            },
-            {
-                "id": 4,
-                "stock": "GME"
-            },
-            {
-                "id": 7,
-                "stock": "INTC",
-                "value": -0.03
-            },
-        ]
+      "id": 1,
+      "user_id": 1,
+      "name": "Hot Stocks",
+      "watchlist_stocks": [
+        {
+          "id": 2,
+          "name": "NVDA",
+          "value": -1.25
+        },
+        {
+          "id": 3,
+          "name": "DJT",
+          "value": 4.21
+        },
+        {
+           "id": 7,
+           "name": "INTC",
+           "value": -0.03
+        }
+      ]
     }
     ```
 
